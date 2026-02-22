@@ -1,10 +1,13 @@
 package cli
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"log/slog"
 	"os"
+
+	"github.com/J-1000/loophorizon/internal/config"
 )
 
 const appName = "loophorizon"
@@ -42,10 +45,16 @@ func Run(args []string) int {
 func runCommand(args []string) int {
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
 	fs.SetOutput(os.Stdout)
+	configPath := fs.String("config", "", "Path to run config JSON file")
+	repo := fs.String("repo", "", "Repository path or URL")
+	testCmd := fs.String("test-cmd", "", "Test command to execute")
+	benchCmd := fs.String("bench-cmd", "", "Benchmark command to execute")
+	goal := fs.String("goal", "", "Performance goal (for example: p95 -20%)")
+	maxIterations := fs.Int("max-iterations", 0, "Maximum optimization iterations")
 
 	fs.Usage = func() {
 		fmt.Fprintf(os.Stdout, "Usage: %s run [flags]\n\n", appName)
-		fmt.Fprintln(os.Stdout, "Execute the optimization workflow (scaffold only).")
+		fmt.Fprintln(os.Stdout, "Execute the optimization workflow.")
 		fmt.Fprintln(os.Stdout)
 		fmt.Fprintln(os.Stdout, "Flags:")
 		fs.PrintDefaults()
@@ -60,7 +69,26 @@ func runCommand(args []string) int {
 		return 2
 	}
 
-	slog.Info("run command scaffold initialized")
+	cfg, err := config.LoadRunConfig(config.RunLoadInput{
+		ConfigPath:    *configPath,
+		RepoPathOrURL: *repo,
+		TestCommand:   *testCmd,
+		BenchCommand:  *benchCmd,
+		Goal:          *goal,
+		MaxIterations: *maxIterations,
+	})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "load run config: %v\n", err)
+		return 1
+	}
+
+	slog.Info("loaded run config", "repo", cfg.RepoPathOrURL, "goal", cfg.Goal, "max_iterations", cfg.MaxIterations)
+
+	if err := json.NewEncoder(os.Stdout).Encode(cfg); err != nil {
+		fmt.Fprintf(os.Stderr, "write run config: %v\n", err)
+		return 1
+	}
+
 	return 0
 }
 
