@@ -1,8 +1,8 @@
-# Code Evolution Lab PRD
+# LoopHorizon PRD
 
 ## Summary
 
-Code Evolution Lab is an autonomous optimization system that takes a code repository and a measurable performance goal and iteratively improves the code through profiling, refactoring, benchmarking, and validation. It outputs an optimized branch plus reports and a complete audit trail of attempts.
+LoopHorizon is an autonomous optimization system that takes a code repository and a measurable performance goal and iteratively improves the code through profiling, refactoring, benchmarking, and validation. It outputs an optimized branch plus reports and a complete audit trail of attempts.
 
 ## Goals
 

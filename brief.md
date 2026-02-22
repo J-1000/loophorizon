@@ -1,8 +1,8 @@
-# Code Evolution Lab
+# LoopHorizon
 
 ## Summary
 
-Code Evolution Lab is an autonomous optimization system that takes a code repository and a measurable performance goal (for example, "make this 20% faster") and iteratively improves the code through a closed-loop process of profiling, refactoring, benchmarking, and validation.
+LoopHorizon is an autonomous optimization system that takes a code repository and a measurable performance goal (for example, "make this 20% faster") and iteratively improves the code through a closed-loop process of profiling, refactoring, benchmarking, and validation.
 
 ## Core Objective
 
